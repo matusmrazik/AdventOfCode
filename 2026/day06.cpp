@@ -1,3 +1,5 @@
+#include "point.hpp"
+
 #include <algorithm>
 #include <array>
 #include <functional>
@@ -9,30 +11,7 @@
 #include <utility>
 #include <vector>
 
-struct Point
-{
-    int x, y;
-};
-
-constexpr Point operator+(const Point &p1, const Point &p2)
-{
-    return {p1.x + p2.x, p1.y + p2.y};
-}
-
-constexpr Point operator-(const Point &p1, const Point &p2)
-{
-    return {p1.x - p2.x, p1.y - p2.y};
-}
-
-constexpr bool operator==(const Point &p1, const Point &p2)
-{
-    return p1.x == p2.x && p1.y == p2.y;
-}
-
-std::ostream &operator<<(std::ostream &os, const Point &p)
-{
-    return os << p.x << ',' << p.y;
-}
+using Point = Point2D<int>;
 
 constexpr std::array IDS{
     std::make_pair(1, Point{47, 30}),
