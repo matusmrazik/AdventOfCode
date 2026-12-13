@@ -1,10 +1,15 @@
 #!/usr/bin/bash
 
+# path variables
+PROGRAM_NAME="$0"
+PROGRAM_DIRNAME=$(dirname "$PROGRAM_NAME")
+UTILS_INCLUDE_DIR="$PROGRAM_DIRNAME/utils/cpp"
+
 # constants
 SRC_EXT="cpp"
 IN_EXT="txt"
 OUT_EXT="out"
-COMPILE_FLAGS="-std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror"
+COMPILE_FLAGS="-std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -I$UTILS_INCLUDE_DIR"
 
 # runtime variables
 YEAR=""
@@ -12,10 +17,6 @@ FILENAME=""
 INPUTFILENAME=""
 OUTPUTFILENAME=""
 COMPILE_ONLY="0"
-
-# path variables
-PROGRAM_NAME="$0"
-PROGRAM_DIRNAME=$(dirname "$PROGRAM_NAME")
 
 print_usage(){
     echo "Usage: $PROGRAM_NAME YEAR FILENAME [-i INPUTFILENAME] [-o OUTPUTFILENAME] [--compile-only]"
