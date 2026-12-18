@@ -5,6 +5,7 @@
 
 #include <format>
 #include <iostream>
+#include <type_traits>
 
 template <numeric T>
 struct Point2D
@@ -21,14 +22,32 @@ struct Point2D
 
     constexpr auto operator<=>(const Point2D &) const = default;
 
-    constexpr Point2D operator+(const Point2D &other) const
+    template <numeric U>
+    constexpr Point2D<std::common_type_t<T, U>> operator+(const Point2D<U> &other) const
     {
         return {this->x + other.x, this->y + other.y};
     }
 
-    constexpr Point2D operator-(const Point2D &other) const
+    template <numeric U>
+    constexpr Point2D &operator+=(const Point2D<U> &other)
+    {
+        this->x += other.x;
+        this->y += other.y;
+        return *this;
+    }
+
+    template <numeric U>
+    constexpr Point2D<std::common_type_t<T, U>> operator-(const Point2D<U> &other) const
     {
         return {this->x - other.x, this->y - other.y};
+    }
+
+    template <numeric U>
+    constexpr Point2D &operator-=(const Point2D<U> &other)
+    {
+        this->x -= other.x;
+        this->y -= other.y;
+        return *this;
     }
 };
 
