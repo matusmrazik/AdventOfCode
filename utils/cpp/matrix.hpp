@@ -58,46 +58,25 @@ public:
 
     constexpr ~Matrix2D() = default;
 
-    constexpr T &operator[](std::size_t row, std::size_t col)
+    constexpr auto &operator[](this auto &&self, std::size_t row, std::size_t col)
     {
-        return _m_data[row * _m_cols + col];
+        return std::forward_like<decltype(self)>(self._m_data[row * self._m_cols + col]);
     }
 
-    constexpr const T &operator[](std::size_t row, std::size_t col) const
+    constexpr auto &operator[](this auto &&self, Point2D<std::size_t> pos)
     {
-        return _m_data[row * _m_cols + col];
+        return self[pos.x, pos.y];
     }
 
-    constexpr T &operator[](Point2D<std::size_t> pos)
+    constexpr auto &at(this auto &&self, std::size_t row, std::size_t col)
     {
-        return (*this)[pos.x, pos.y];
+        self.__check_bounds(row, col);
+        return self[row, col];
     }
 
-    constexpr const T &operator[](Point2D<std::size_t> pos) const
+    constexpr auto &at(this auto &&self, Point2D<std::size_t> pos)
     {
-        return (*this)[pos.x, pos.y];
-    }
-
-    constexpr T &at(std::size_t row, std::size_t col)
-    {
-        __check_bounds(row, col);
-        return (*this)[row, col];
-    }
-
-    constexpr const T &at(std::size_t row, std::size_t col) const
-    {
-        __check_bounds(row, col);
-        return (*this)[row, col];
-    }
-
-    constexpr T &at(Point2D<std::size_t> pos)
-    {
-        return at(pos.x, pos.y);
-    }
-
-    constexpr const T &at(Point2D<std::size_t> pos) const
-    {
-        return at(pos.x, pos.y);
+        return self.at(pos.x, pos.y);
     }
 
     constexpr std::size_t count(const T &value) const
