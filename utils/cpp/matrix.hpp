@@ -79,6 +79,22 @@ public:
         return self.at(pos.x, pos.y);
     }
 
+    /**
+     * Executes `func` for each element in the matrix. It has three parameters:
+     * 1. item: reference to the current item in the matrix. Depending on const-ness of the
+     * object it is called on, its type is either `T &` or `const T &`
+     * 2. row: `std::size_t`
+     * 3. column: `std::size_t`
+     */
+    template <typename Self, typename Func>
+    constexpr void for_each(this Self &&self, Func func)
+        requires std::invocable<Func, decltype(self[0, 0]), const std::size_t &, const std::size_t &>
+    {
+        for (std::size_t i{0}; i < self.rows(); ++i)
+            for (std::size_t j{0}; j < self.cols(); ++j)
+                func(self[i, j], i, j);
+    }
+
     constexpr std::size_t count(const T &value) const
     {
         std::size_t result{0};
