@@ -9,7 +9,9 @@ UTILS_INCLUDE_DIR="$PROGRAM_DIRNAME/utils/cpp"
 SRC_EXT="cpp"
 IN_EXT="txt"
 OUT_EXT="out"
+COMPILE_COMMAND="g++"
 COMPILE_FLAGS="-std=c++23 -O2 -Wall -Wextra -Wpedantic -Werror -I$UTILS_INCLUDE_DIR"
+COMPILE_OUT_FLAG="-o"
 
 # runtime variables
 YEAR=""
@@ -17,9 +19,10 @@ FILENAME=""
 INPUTFILENAME=""
 OUTPUTFILENAME=""
 COMPILE_ONLY="0"
+MEASURE_TIME="0"
 
 print_usage(){
-    echo "Usage: $PROGRAM_NAME YEAR FILENAME [-i INPUTFILENAME] [-o OUTPUTFILENAME] [--compile-only]"
+    echo "Usage: $PROGRAM_NAME YEAR FILENAME [-i INPUTFILENAME] [-o OUTPUTFILENAME] [--compile-only] [--measure-time]"
     echo "   or: $PROGRAM_NAME -h"
     echo
     echo "Parameters:"
@@ -36,6 +39,8 @@ debug_values(){
     echo "FILENAME $FILENAME"
     echo "INPUTFILENAME $INPUTFILENAME"
     echo "OUTPUTFILENAME $OUTPUTFILENAME"
+    echo "COMPILE_ONLY $COMPILE_ONLY"
+    echo "MEASURE_TIME $MEASURE_TIME"
 }
 
 missing_value(){
@@ -86,7 +91,7 @@ compile_and_run_file(){
     local DO_COMPILE=$(should_compile "$SRC_FILE" "$EXE_FILE")
     if [ "$DO_COMPILE" -ne 0 ]; then
         echo "Compiling file \"$SRC_FILE\"..."
-        g++ $COMPILE_FLAGS -o "$EXE_FILE" "$SRC_FILE"
+        eval "$COMPILE_COMMAND $COMPILE_FLAGS $COMPILE_OUT_FLAG $EXE_FILE $SRC_FILE"
         local COMPILE_STATUS="$?"
         if [ "$COMPILE_STATUS" -ne 0 ]; then
             echo
@@ -103,6 +108,9 @@ compile_and_run_file(){
         local RUN_COMMAND="$EXE_FILE <$IN_FILE"
         if [ "$OUT_FILE" != "" ]; then
             RUN_COMMAND="$RUN_COMMAND >$OUT_FILE"
+        fi
+        if [ "$MEASURE_TIME" -ne 0 ]; then
+            RUN_COMMAND="time $RUN_COMMAND"
         fi
 
         echo "Running program \"$RUN_COMMAND\"..."
@@ -144,6 +152,9 @@ parse_args(){
                 ;;
             --compile-only)
                 COMPILE_ONLY="1"
+                ;;
+            --measure-time)
+                MEASURE_TIME="1"
                 ;;
             -*)
                 unknown_parameter "$1"

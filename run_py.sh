@@ -1,9 +1,14 @@
 #!/usr/bin/bash
 
+# path variables
+PROGRAM_NAME="$0"
+PROGRAM_DIRNAME=$(dirname "$PROGRAM_NAME")
+
 # constants
 SRC_EXT="py"
 IN_EXT="txt"
 OUT_EXT="out"
+INTERPRETER_COMMAND="python3"
 INTERPRETER_FLAGS=""
 
 # runtime variables
@@ -11,13 +16,10 @@ YEAR=""
 FILENAME=""
 INPUTFILENAME=""
 OUTPUTFILENAME=""
-
-# path variables
-PROGRAM_NAME="$0"
-PROGRAM_DIRNAME=$(dirname "$PROGRAM_NAME")
+MEASURE_TIME="0"
 
 print_usage(){
-    echo "Usage: $PROGRAM_NAME YEAR FILENAME [-i INPUTFILENAME] [-o OUTPUTFILENAME]"
+    echo "Usage: $PROGRAM_NAME YEAR FILENAME [-i INPUTFILENAME] [-o OUTPUTFILENAME] [--measure-time]"
     echo "   or: $PROGRAM_NAME -h"
     echo
     echo "Parameters:"
@@ -34,6 +36,7 @@ debug_values(){
     echo "FILENAME $FILENAME"
     echo "INPUTFILENAME $INPUTFILENAME"
     echo "OUTPUTFILENAME $OUTPUTFILENAME"
+    echo "MEASURE_TIME $MEASURE_TIME"
 }
 
 missing_value(){
@@ -61,9 +64,12 @@ run_file(){
         exit 1
     fi
 
-    local RUN_COMMAND=$(echo "python3 $INTERPRETER_FLAGS $SRC_FILE <$IN_FILE" | xargs)
+    local RUN_COMMAND=$(echo "$INTERPRETER_COMMAND $INTERPRETER_FLAGS $SRC_FILE <$IN_FILE" | xargs)
     if [ "$OUT_FILE" != "" ]; then
         RUN_COMMAND="$RUN_COMMAND >$OUT_FILE"
+    fi
+    if [ "$MEASURE_TIME" -ne 0 ]; then
+        RUN_COMMAND="time $RUN_COMMAND"
     fi
 
     echo "Running program \"$RUN_COMMAND\"..."
@@ -99,6 +105,9 @@ parse_args(){
                     missing_value "OUTPUTFILENAME"
                 fi
                 OUTPUTFILENAME="$1"
+                ;;
+            --measure-time)
+                MEASURE_TIME="1"
                 ;;
             -*)
                 unknown_parameter "$1"
