@@ -1,9 +1,9 @@
 #include "point.hpp"
 #include "string.hpp"
 
+#include <algorithm>
 #include <cassert>
 #include <charconv>
-#include <forward_list>
 #include <iostream>
 #include <ranges>
 #include <string>
@@ -39,26 +39,10 @@ struct Instruction
         return add ? value + operand : operand - value;
     }
 
-    auto reverse(const std::forward_list<Point2D<std::int64_t>> &values) const
+    auto reverse(const std::vector<Point2D<std::int64_t>> &values) const
     {
-        std::forward_list<Point2D<std::int64_t>> result;
-
-        auto insert_interval = [&](Point2D<std::int64_t> i)
-        {
-            auto prev = result.before_begin();
-            auto it = result.begin();
-            while (it != result.end() && it->y + 1 < i.x)
-                ++it, ++prev;
-            while (it != result.end() && it->y + 1 >= i.x && it->x - 1 <= i.y)
-            {
-                if (it->x < i.x)
-                    i.x = it->x;
-                if (it->y > i.y)
-                    i.y = it->y;
-                it = result.erase_after(prev);
-            }
-            result.insert_after(prev, i);
-        };
+        std::vector<Point2D<std::int64_t>> result;
+        result.reserve(values.size() << 1);
 
         for (const auto &val : values)
         {
@@ -69,22 +53,22 @@ struct Instruction
 
             if (!has_condition)
             {
-                insert_interval(rev);
+                result.emplace_back(rev);
                 continue;
             }
             if (condition_lower)
             {
                 if (condition_value > rev.x)
-                    insert_interval({rev.x, std::min(rev.y, condition_value - 1)});
+                    result.emplace_back(rev.x, std::min(rev.y, condition_value - 1));
                 if (condition_value - 1 < val.y)
-                    insert_interval({std::max(val.x, condition_value), val.y});
+                    result.emplace_back(std::max(val.x, condition_value), val.y);
             }
             else
             {
                 if (condition_value < rev.y)
-                    insert_interval({std::max(rev.x, condition_value + 1), rev.y});
+                    result.emplace_back(std::max(rev.x, condition_value + 1), rev.y);
                 if (condition_value + 1 > val.x)
-                    insert_interval({val.x, std::min(val.y, condition_value)});
+                    result.emplace_back(val.x, std::min(val.y, condition_value));
             }
         }
 
@@ -102,9 +86,22 @@ auto part1(const std::vector<Instruction> &instructions)
 
 auto part2(const std::vector<Instruction> &instructions)
 {
-    std::forward_list<Point2D<std::int64_t>> intervals{{2026, 2026}};
+    std::vector<Point2D<std::int64_t>> intervals{{2026, 2026}};
     for (const auto &instr : instructions | std::views::reverse)
-        intervals = instr.reverse(intervals);
+    {
+        auto new_intervals = instr.reverse(intervals);
+        intervals.clear();
+        intervals.reserve(new_intervals.size());
+        std::ranges::sort(new_intervals);
+        intervals.push_back(new_intervals[0]);
+        for (const auto &inter : new_intervals | std::views::drop(1))
+        {
+            if (intervals.back().y + 1 < inter.x)
+                intervals.push_back(inter);
+            else
+                intervals.back().y = std::max(intervals.back().y, inter.y);
+        }
+    }
 
     std::int64_t result{0};
     for (const auto &val : intervals)
