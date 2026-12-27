@@ -81,10 +81,10 @@ public:
 
     /**
      * Executes `func` for each element in the matrix. It has three parameters:
-     * 1. item: reference to the current item in the matrix. Depending on const-ness of the
-     * object it is called on, its type is either `T &` or `const T &`
-     * 2. row: `std::size_t`
-     * 3. column: `std::size_t`
+     * 1. `item`: reference to the current item in the matrix (depending on const-ness of the
+     * object it is called on, its type is either `T &` or `const T &`)
+     * 2. `row`: `item`'s row position in the matrix (`std::size_t`)
+     * 3. `column`: `item`'s column position in the matrix (`std::size_t`)
      */
     template <typename Self, typename Func>
     constexpr void for_each(this Self &&self, Func func)
@@ -95,11 +95,45 @@ public:
                 func(self[i, j], i, j);
     }
 
+    /**
+     * Counts occurences of `value`.
+     */
     constexpr std::size_t count(const T &value) const
     {
         std::size_t result{0};
         for (std::size_t i{0}; i < size(); ++i)
             if (_m_data[i] == value)
+                ++result;
+        return result;
+    }
+
+    /**
+     * Counts elements for which `pred` returns true. `pred` accepts three parameters:
+     * 1. `item`: const reference to the current item in the matrix (`const T &`)
+     * 2. `row`: `item`'s row position in the matrix (`std::size_t`)
+     * 3. `column`: `item`'s column position in the matrix (`std::size_t`)
+     */
+    template <std::predicate<const T &, const std::size_t &, const std::size_t &> Pred>
+    constexpr std::size_t count_if(Pred pred) const
+    {
+        std::size_t result{0};
+        for (std::size_t i{0}; i < rows(); ++i)
+            for (std::size_t j{0}; j < cols(); ++j)
+                if (pred((*this)[i, j], i, j))
+                    ++result;
+        return result;
+    }
+
+    /**
+     * Counts elements for which `pred` returns true. `pred` accepts one parameter:
+     * 1. `item`: const reference to the current item in the matrix (`const T &`)
+     */
+    template <std::predicate<const T &> Pred>
+    constexpr std::size_t count_if(Pred pred) const
+    {
+        std::size_t result{0};
+        for (std::size_t i{0}; i < size(); ++i)
+            if (pred(_m_data[i]))
                 ++result;
         return result;
     }
