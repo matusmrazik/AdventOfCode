@@ -65,7 +65,7 @@ public:
 
     constexpr auto &operator[](this auto &&self, Point2D<std::size_t> pos)
     {
-        return self[pos.x, pos.y];
+        return self[pos.x(), pos.y()];
     }
 
     constexpr auto &at(this auto &&self, std::size_t row, std::size_t col)
@@ -76,7 +76,7 @@ public:
 
     constexpr auto &at(this auto &&self, Point2D<std::size_t> pos)
     {
-        return self.at(pos.x, pos.y);
+        return self.at(pos.x(), pos.y());
     }
 
     /**

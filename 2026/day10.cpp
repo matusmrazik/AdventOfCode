@@ -61,7 +61,7 @@ auto find_map_distances(const std::vector<std::string> &map)
         for (const auto &dir : DIRECTIONS)
         {
             const auto next = p + dir;
-            if (next.x >= distances.rows() || next.y >= distances.cols())
+            if (next.x() >= distances.rows() || next.y() >= distances.cols())
                 continue;
             if (distances[next] < 0)
                 continue;
@@ -126,8 +126,8 @@ auto solve_map_broadcast_mode(const std::vector<std::string> &map)
         VisitData data{.coords{robots.size() * 2}, .max_robot_distance{0}, .move_count{0}};
         for (std::size_t i{0}; const auto &robot : robots)
         {
-            data.coords[i++] = static_cast<std::uint16_t>(robot.x);
-            data.coords[i++] = static_cast<std::uint16_t>(robot.y);
+            data.coords[i++] = static_cast<std::uint16_t>(robot.x());
+            data.coords[i++] = static_cast<std::uint16_t>(robot.y());
             data.max_robot_distance = std::max(data.max_robot_distance, distances[robot]);
         }
         pq.push(std::move(data));
@@ -136,8 +136,8 @@ auto solve_map_broadcast_mode(const std::vector<std::string> &map)
     Vector<std::uint16_t> shelter_coords(shelters.size() * 2);
     for (std::size_t i{0}; const auto &shelter : shelters)
     {
-        shelter_coords[i++] = static_cast<std::uint16_t>(shelter.x);
-        shelter_coords[i++] = static_cast<std::uint16_t>(shelter.y);
+        shelter_coords[i++] = static_cast<std::uint16_t>(shelter.x());
+        shelter_coords[i++] = static_cast<std::uint16_t>(shelter.y());
     }
 
     while (!pq.empty())
@@ -158,16 +158,16 @@ auto solve_map_broadcast_mode(const std::vector<std::string> &map)
             {
                 Point2D p{item.coords[i], item.coords[i + 1]};
                 p += dir;
-                if (p.x >= distances.rows() || p.y >= distances.cols() || distances[p] == -1)
+                if (p.x() >= distances.rows() || p.y() >= distances.cols() || distances[p] == -1)
                 {
                     if (is_final && map[item.coords[i]][item.coords[i + 1]] != SHELTER)
                         is_final = false;
                     next.max_robot_distance = std::max(next.max_robot_distance, distances[item.coords[i], item.coords[i + 1]]);
                     continue;
                 }
-                next.coords[i] = p.x;
-                next.coords[i + 1] = p.y;
-                if (is_final && map[p.x][p.y] != SHELTER)
+                next.coords[i] = p.x();
+                next.coords[i + 1] = p.y();
+                if (is_final && map[p.x()][p.y()] != SHELTER)
                     is_final = false;
                 next.max_robot_distance = std::max(next.max_robot_distance, distances[p]);
             }

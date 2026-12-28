@@ -1,4 +1,5 @@
 #include "point.hpp"
+#include "point_print.hpp"
 
 #include <algorithm>
 #include <array>
@@ -11,12 +12,10 @@
 #include <utility>
 #include <vector>
 
-using Point = Point2D<int>;
-
 constexpr std::array IDS{
-    std::make_pair(1, Point{47, 30}),
-    std::make_pair(2, Point{29, 59}),
-    std::make_pair(3, Point{56, 35}),
+    std::make_pair(1, Point2D<int>{47, 30}),
+    std::make_pair(2, Point2D<int>{29, 59}),
+    std::make_pair(3, Point2D<int>{56, 35}),
 };
 constexpr auto ID = 2026;
 
@@ -49,7 +48,7 @@ auto part1(const std::map<int, std::set<int>> &graph)
 
 auto part2(const std::map<int, std::set<int>> &graph)
 {
-    std::map<int, Point> coords;
+    std::map<int, Point2D<int>> coords;
 
     auto node_iter = std::ranges::find_if(
         graph,
@@ -114,29 +113,29 @@ auto part2(const std::map<int, std::set<int>> &graph)
 
     const auto N = col;
 
-    using Transformation = std::function<Point(const Point &)>;
+    using Transformation = std::function<Point2D<int>(const Point2D<int> &)>;
     const std::array<Transformation, 8UL> transformations{
-        [](const Point &p)
-        { return Point{p.x, p.y}; },
-        [](const Point &p)
-        { return Point{p.y, p.x}; },
-        [=](const Point &p)
-        { return Point{p.x, N - 1 - p.y}; },
-        [=](const Point &p)
-        { return Point{p.y, N - 1 - p.x}; },
-        [=](const Point &p)
-        { return Point{N - 1 - p.x, N - 1 - p.y}; },
-        [=](const Point &p)
-        { return Point{N - 1 - p.y, N - 1 - p.x}; },
-        [=](const Point &p)
-        { return Point{N - 1 - p.x, p.y}; },
-        [=](const Point &p)
-        { return Point{N - 1 - p.y, p.x}; },
+        [](const Point2D<int> &p)
+        { return Point2D<int>{p.x(), p.y()}; },
+        [](const Point2D<int> &p)
+        { return Point2D<int>{p.y(), p.x()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{p.x(), N - 1 - p.y()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{p.y(), N - 1 - p.x()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{N - 1 - p.x(), N - 1 - p.y()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{N - 1 - p.y(), N - 1 - p.x()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{N - 1 - p.x(), p.y()}; },
+        [=](const Point2D<int> &p)
+        { return Point2D<int>{N - 1 - p.y(), p.x()}; },
     };
 
     for (const auto &t : transformations)
     {
-        Point d{0, 0};
+        Point2D<int> d{0, 0};
         bool set = false, ok = true;
         for (const auto &[id, c] : IDS)
         {

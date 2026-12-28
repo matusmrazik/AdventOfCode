@@ -48,8 +48,8 @@ struct Instruction
         {
             const Point2D oper{operand, operand};
             auto rev = add ? val - oper : oper - val;
-            if (rev.x > rev.y)
-                rev.x = std::exchange(rev.y, rev.x);
+            if (rev.x() > rev.y())
+                rev.x() = std::exchange(rev.y(), rev.x());
 
             if (!has_condition)
             {
@@ -58,17 +58,17 @@ struct Instruction
             }
             if (condition_lower)
             {
-                if (condition_value > rev.x)
-                    result.emplace_back(rev.x, std::min(rev.y, condition_value - 1));
-                if (condition_value - 1 < val.y)
-                    result.emplace_back(std::max(val.x, condition_value), val.y);
+                if (condition_value > rev.x())
+                    result.emplace_back(rev.x(), std::min(rev.y(), condition_value - 1));
+                if (condition_value - 1 < val.y())
+                    result.emplace_back(std::max(val.x(), condition_value), val.y());
             }
             else
             {
-                if (condition_value < rev.y)
-                    result.emplace_back(std::max(rev.x, condition_value + 1), rev.y);
-                if (condition_value + 1 > val.x)
-                    result.emplace_back(val.x, std::min(val.y, condition_value));
+                if (condition_value < rev.y())
+                    result.emplace_back(std::max(rev.x(), condition_value + 1), rev.y());
+                if (condition_value + 1 > val.x())
+                    result.emplace_back(val.x(), std::min(val.y(), condition_value));
             }
         }
 
@@ -96,16 +96,16 @@ auto part2(const std::vector<Instruction> &instructions)
         intervals.push_back(new_intervals[0]);
         for (const auto &inter : new_intervals | std::views::drop(1))
         {
-            if (intervals.back().y + 1 < inter.x)
+            if (intervals.back().y() + 1 < inter.x())
                 intervals.push_back(inter);
             else
-                intervals.back().y = std::max(intervals.back().y, inter.y);
+                intervals.back().y() = std::max(intervals.back().y(), inter.y());
         }
     }
 
     std::int64_t result{0};
     for (const auto &val : intervals)
-        result += val.y - val.x + 1;
+        result += val.y() - val.x() + 1;
 
     return result;
 }

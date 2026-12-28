@@ -1,5 +1,6 @@
 #include "matrix.hpp"
 #include "point.hpp"
+#include "point_print.hpp"
 
 #include <iostream>
 #include <map>
@@ -7,8 +8,6 @@
 #include <string>
 #include <utility>
 #include <vector>
-
-using Point = Point2D<double>;
 
 struct Instruction
 {
@@ -19,7 +18,7 @@ struct Instruction
         BETWEEN,
     } type;
     std::string node, param1, param2;
-    Point point;
+    Point2D<double> point;
 };
 
 void solve_equation_system(Matrix2D<double> &matrix, std::size_t sol_dims = 1)
@@ -118,15 +117,15 @@ auto build_map(const std::vector<Instruction> &instructions)
         case Instruction::EXACT:
             // a = x
             matrix[i, node_indices.at(instr.node)] = 1;
-            matrix[i, matrix.cols() - 2] = instr.point.x;
-            matrix[i, matrix.cols() - 1] = instr.point.y;
+            matrix[i, matrix.cols() - 2] = instr.point.x();
+            matrix[i, matrix.cols() - 1] = instr.point.y();
             break;
         case Instruction::DIFF:
             // a = b + x => a - b = x
             matrix[i, node_indices.at(instr.node)] = 1;
             matrix[i, node_indices.at(instr.param1)] = -1;
-            matrix[i, matrix.cols() - 2] = instr.point.x;
-            matrix[i, matrix.cols() - 1] = instr.point.y;
+            matrix[i, matrix.cols() - 2] = instr.point.x();
+            matrix[i, matrix.cols() - 1] = instr.point.y();
             break;
         case Instruction::BETWEEN:
             // a = (b + c) / 2 => 2a - b - c = 0

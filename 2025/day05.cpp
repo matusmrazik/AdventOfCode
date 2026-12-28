@@ -24,7 +24,7 @@ auto part1(const std::vector<Point2D<std::uint64_t>> &ranges, const std::vector<
     int result{0};
     for (const auto &ingredient : ingredients)
         for (const auto &range : ranges)
-            if (ingredient >= range.x && ingredient <= range.y)
+            if (ingredient >= range.x() && ingredient <= range.y())
             {
                 ++result;
                 break;
@@ -42,15 +42,15 @@ auto part2(const std::vector<Point2D<std::uint64_t>> &ranges)
     intervals.push_back(ranges_sorted[0]);
     for (const auto &range : ranges_sorted | std::views::drop(1))
     {
-        if (intervals.back().y + 1 < range.x)
+        if (intervals.back().y() + 1 < range.x())
             intervals.push_back(range);
         else
-            intervals.back().y = std::max(intervals.back().y, range.y);
+            intervals.back().y() = std::max(intervals.back().y(), range.y());
     }
 
     std::uint64_t result{0};
     for (const auto &interval : intervals)
-        result += interval.y - interval.x + 1;
+        result += interval.y() - interval.x() + 1;
     return result;
 }
 

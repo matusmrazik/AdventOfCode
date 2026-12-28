@@ -95,7 +95,7 @@ auto check_tile(const Matrix2D<Value> &board, const Point2D<std::size_t> &pos)
     for (const auto dir : {UP, DOWN, LEFT, RIGHT})
     {
         const auto npos = pos + DIR_VECTOR_MAP.at(dir);
-        if (npos.x >= board.rows() || npos.y >= board.cols())
+        if (npos.x() >= board.rows() || npos.y() >= board.cols())
             continue;
         if (board[npos] & OPPOSITE_DIR_MAP.at(dir))
         {
@@ -187,7 +187,7 @@ bool solve_board(Matrix2D<Value> &board)
                     bool cycle_found = false;
                     while (true)
                     {
-                        if (point.x == row && point.y == col)
+                        if (point.x() == row && point.y() == col)
                         {
                             cycle_found = true;
                             break;
