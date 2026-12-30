@@ -12,7 +12,8 @@ auto find_max_joltage(const std::string &bank, std::size_t batteries)
     {
         it = std::max_element(
             i == 1 ? bank.begin() : std::next(it),
-            std::prev(bank.end(), batteries - i));
+            std::prev(bank.end(), batteries - i)
+        );
         result = result * 10 + (*it - '0');
     }
     return result;

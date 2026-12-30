@@ -17,6 +17,7 @@ struct Instruction
         DIFF,
         BETWEEN,
     } type;
+
     std::string node, param1, param2;
     Point2D<double> point;
 };
@@ -90,15 +91,15 @@ auto build_map(const std::vector<Instruction> &instructions)
         assign_node_index(instr.node);
         switch (instr.type)
         {
-        case Instruction::DIFF:
-            assign_node_index(instr.param1);
-            break;
-        case Instruction::BETWEEN:
-            assign_node_index(instr.param1);
-            assign_node_index(instr.param2);
-            break;
-        default:
-            break;
+            case Instruction::DIFF:
+                assign_node_index(instr.param1);
+                break;
+            case Instruction::BETWEEN:
+                assign_node_index(instr.param1);
+                assign_node_index(instr.param2);
+                break;
+            default:
+                break;
         }
     }
 
@@ -114,27 +115,27 @@ auto build_map(const std::vector<Instruction> &instructions)
         const auto &instr = instructions[i];
         switch (instr.type)
         {
-        case Instruction::EXACT:
-            // a = x
-            matrix[i, node_indices.at(instr.node)] = 1;
-            matrix[i, matrix.cols() - 2] = instr.point.x();
-            matrix[i, matrix.cols() - 1] = instr.point.y();
-            break;
-        case Instruction::DIFF:
-            // a = b + x => a - b = x
-            matrix[i, node_indices.at(instr.node)] = 1;
-            matrix[i, node_indices.at(instr.param1)] = -1;
-            matrix[i, matrix.cols() - 2] = instr.point.x();
-            matrix[i, matrix.cols() - 1] = instr.point.y();
-            break;
-        case Instruction::BETWEEN:
-            // a = (b + c) / 2 => 2a - b - c = 0
-            matrix[i, node_indices.at(instr.node)] = 2;
-            matrix[i, node_indices.at(instr.param1)] = -1;
-            matrix[i, node_indices.at(instr.param2)] = -1;
-            break;
-        default:
-            break;
+            case Instruction::EXACT:
+                // a = x
+                matrix[i, node_indices.at(instr.node)] = 1;
+                matrix[i, matrix.cols() - 2] = instr.point.x();
+                matrix[i, matrix.cols() - 1] = instr.point.y();
+                break;
+            case Instruction::DIFF:
+                // a = b + x => a - b = x
+                matrix[i, node_indices.at(instr.node)] = 1;
+                matrix[i, node_indices.at(instr.param1)] = -1;
+                matrix[i, matrix.cols() - 2] = instr.point.x();
+                matrix[i, matrix.cols() - 1] = instr.point.y();
+                break;
+            case Instruction::BETWEEN:
+                // a = (b + c) / 2 => 2a - b - c = 0
+                matrix[i, node_indices.at(instr.node)] = 2;
+                matrix[i, node_indices.at(instr.param1)] = -1;
+                matrix[i, node_indices.at(instr.param2)] = -1;
+                break;
+            default:
+                break;
         }
     }
 

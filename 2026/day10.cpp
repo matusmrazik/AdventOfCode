@@ -17,7 +17,8 @@ enum Tile : char
 };
 
 constexpr Point2D<int> DIRECTIONS[]{
-    {-1, 0}, {1, 0}, {0, -1}, {0, 1}};
+    {-1, 0}, {1, 0}, {0, -1}, {0, 1}
+};
 
 auto find_map_distances(const std::vector<std::string> &map)
 {
@@ -33,24 +34,25 @@ auto find_map_distances(const std::vector<std::string> &map)
         {
             switch (map[row].at(col))
             {
-            case CRYSTAL:
-                item = -1;
-                break;
-            case PATH:
-                item = std::numeric_limits<decltype(distances)::value_type>::max();
-                break;
-            case ROBOT:
-                item = std::numeric_limits<decltype(distances)::value_type>::max();
-                robots.emplace_back(row, col);
-                break;
-            case SHELTER:
-                item = 0;
-                shelters.emplace_back(row, col);
-                break;
-            default:
-                throw std::runtime_error{"Unknown character"};
+                case CRYSTAL:
+                    item = -1;
+                    break;
+                case PATH:
+                    item = std::numeric_limits<decltype(distances)::value_type>::max();
+                    break;
+                case ROBOT:
+                    item = std::numeric_limits<decltype(distances)::value_type>::max();
+                    robots.emplace_back(row, col);
+                    break;
+                case SHELTER:
+                    item = 0;
+                    shelters.emplace_back(row, col);
+                    break;
+                default:
+                    throw std::runtime_error{"Unknown character"};
             }
-        });
+        }
+    );
 
     std::queue<Point2D<std::size_t>> q{shelters.cbegin(), shelters.cend()};
     while (!q.empty())

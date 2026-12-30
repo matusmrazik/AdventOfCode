@@ -32,7 +32,8 @@ auto part1(const std::map<int, std::set<int>> &graph)
             const auto c = std::ranges::count_if(
                 node_neighbors,
                 [&](auto &&item)
-                { return !traversed.contains(item); });
+                { return !traversed.contains(item); }
+            );
             if (c < 4)
                 outer_nodes.insert(node);
         }
@@ -53,7 +54,8 @@ auto part2(const std::map<int, std::set<int>> &graph)
     auto node_iter = std::ranges::find_if(
         graph,
         [](auto &&item)
-        { return item.second.size() == 2; });
+        { return item.second.size() == 2; }
+    );
     if (node_iter == std::end(graph))
         throw std::runtime_error{"No corner node found"};
     auto node = node_iter->first;
@@ -67,7 +69,8 @@ auto part2(const std::map<int, std::set<int>> &graph)
         auto iter = std::ranges::find_if(
             v,
             [&](auto &&item)
-            { return graph.at(item).size() == 2 && !coords.contains(item); });
+            { return graph.at(item).size() == 2 && !coords.contains(item); }
+        );
         if (iter != std::end(v))
         {
             node = *iter;
@@ -78,7 +81,8 @@ auto part2(const std::map<int, std::set<int>> &graph)
         iter = std::ranges::find_if(
             v,
             [&](auto &&item)
-            { return graph.at(item).size() == 3 && !coords.contains(item); });
+            { return graph.at(item).size() == 3 && !coords.contains(item); }
+        );
         if (iter != std::end(v))
         {
             node = *iter;
@@ -99,7 +103,8 @@ auto part2(const std::map<int, std::set<int>> &graph)
             auto iter = std::ranges::find_if(
                 v,
                 [&](auto &&item)
-                { return !coords.contains(item); });
+                { return !coords.contains(item); }
+            );
             if (iter == std::end(v))
                 break;
             auto neighbor = *iter;

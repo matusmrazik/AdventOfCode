@@ -23,7 +23,11 @@ int part1(const std::vector<std::string> &map)
             const auto max_square_size = std::min(rows - r, cols - c);
             for (std::size_t q{1}; q < max_square_size; ++q)
             {
-                if (map.at(r).at(c + q) == TREE && map.at(r + q).at(c) == TREE && map.at(r + q).at(c + q) == TREE)
+                if (
+                    map.at(r).at(c + q) == TREE &&
+                    map.at(r + q).at(c) == TREE &&
+                    map.at(r + q).at(c + q) == TREE
+                )
                     ++count;
             }
         }
@@ -53,7 +57,11 @@ int part2(const std::vector<std::string> &map)
                         continue;
                     if (r + cq >= rows || c < rq)
                         continue;
-                    if (map.at(r + rq).at(c + cq) == TREE && map.at(r + rq + cq).at(c + cq - rq) == TREE && map.at(r + cq).at(c - rq) == TREE)
+                    if (
+                        map.at(r + rq).at(c + cq) == TREE &&
+                        map.at(r + rq + cq).at(c + cq - rq) == TREE &&
+                        map.at(r + cq).at(c - rq) == TREE
+                    )
                         ++count;
                 }
             }

@@ -7,7 +7,10 @@
 constexpr std::string_view WAYPOINTS{"roygbv"};
 constexpr char START_WAYPOINT = 'r';
 
-constexpr std::size_t START_POSITION = std::distance(std::cbegin(WAYPOINTS), std::find(std::cbegin(WAYPOINTS), std::cend(WAYPOINTS), START_WAYPOINT));
+constexpr std::size_t START_POSITION = std::distance(
+    std::cbegin(WAYPOINTS),
+    std::find(std::cbegin(WAYPOINTS), std::cend(WAYPOINTS), START_WAYPOINT)
+);
 
 auto compute_distances()
 {
@@ -47,10 +50,14 @@ int part2(const std::string &program)
     const auto distances = compute_distances();
 
     std::unordered_map<char, int> counts;
-    std::ranges::for_each(WAYPOINTS, [&](char item)
-                          { counts[item] = 0; });
-    std::ranges::for_each(program, [&](char item)
-                          { ++counts[item]; });
+    std::ranges::for_each(
+        WAYPOINTS, [&](char item)
+        { counts[item] = 0; }
+    );
+    std::ranges::for_each(
+        program, [&](char item)
+        { ++counts[item]; }
+    );
 
     int result{0};
     std::size_t cur_pos{START_POSITION};

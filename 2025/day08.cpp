@@ -25,7 +25,8 @@ auto compute_pair_distances(const std::vector<Point<3, int>> &positions)
     std::ranges::sort(
         distances,
         [](const auto &lhs, const auto &rhs)
-        { return lhs.first < rhs.first; });
+        { return lhs.first < rhs.first; }
+    );
     return distances;
 }
 
@@ -34,11 +35,13 @@ bool process_pair(const Point2D<std::size_t> &pair, std::vector<std::set<std::si
     auto it1 = std::ranges::find_if(
         circuits,
         [val = pair[0]](const auto &circuit)
-        { return circuit.contains(val); });
+        { return circuit.contains(val); }
+    );
     auto it2 = std::ranges::find_if(
         circuits,
         [val = pair[1]](const auto &circuit)
-        { return circuit.contains(val); });
+        { return circuit.contains(val); }
+    );
 
     if (it1 == circuits.end())
     {
@@ -83,7 +86,8 @@ auto part1(const std::vector<Point<3, int>> &positions)
     std::ranges::sort(
         circuits,
         [](const auto &lhs, const auto &rhs)
-        { return lhs.size() > rhs.size(); });
+        { return lhs.size() > rhs.size(); }
+    );
 
     std::size_t result{1};
     for (std::size_t i{0}; i < LARGEST_CIRCUITS && i < circuits.size(); ++i)

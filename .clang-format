@@ -1,0 +1,37 @@
+Language: Cpp
+
+# use default values from LLVM config
+BasedOnStyle: LLVM
+
+# indentation
+UseTab: Never
+IndentWidth: 4
+TabWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+NamespaceIndentation: All
+
+# line breaks and spacing
+BreakBeforeBraces: Allman
+EmptyLineBeforeAccessModifier: Always
+InsertNewlineAtEOF: true
+BreakAfterAttributes: Always
+KeepEmptyLines:
+  AtEndOfFile:    true
+  AtStartOfBlock: false
+  AtStartOfFile:  false
+RemoveEmptyLinesInUnwrappedLines: true
+SeparateDefinitionBlocks: Always
+PackConstructorInitializers: Never
+BreakBeforeCloseBracketBracedList: true
+AlignAfterOpenBracket: false
+BreakBeforeCloseBracketFunction: true
+BreakBeforeCloseBracketIf: true
+
+# formatting
+ColumnLimit: 0
+EnumTrailingComma: Insert
+FixNamespaceComments: false
+
+# include statements
+IncludeBlocks: Regroup

@@ -72,8 +72,9 @@ struct Button
         MUL,
         DIV,
         OCT,
-        REP
+        REP,
     } action;
+
     int op1, op2;
 };
 
@@ -116,24 +117,24 @@ int press_button(int value, const Button &button, std::optional<int> max_value =
     int new_value{};
     switch (button.action)
     {
-    case Button::ADD:
-        new_value = value * 10 + button.op1;
-        break;
-    case Button::DEL:
-        new_value = value / 10;
-        break;
-    case Button::MUL:
-        new_value = value * button.op1;
-        break;
-    case Button::DIV:
-        new_value = value / button.op1;
-        break;
-    case Button::OCT:
-        new_value = to_oct(value);
-        break;
-    case Button::REP:
-        new_value = replace_digit(value, button.op1, button.op2);
-        break;
+        case Button::ADD:
+            new_value = value * 10 + button.op1;
+            break;
+        case Button::DEL:
+            new_value = value / 10;
+            break;
+        case Button::MUL:
+            new_value = value * button.op1;
+            break;
+        case Button::DIV:
+            new_value = value / button.op1;
+            break;
+        case Button::OCT:
+            new_value = to_oct(value);
+            break;
+        case Button::REP:
+            new_value = replace_digit(value, button.op1, button.op2);
+            break;
     }
     if (!max_value.has_value() || new_value < *max_value)
         return new_value;

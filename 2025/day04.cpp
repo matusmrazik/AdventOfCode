@@ -32,7 +32,8 @@ auto count_surrounding_rolls(const std::vector<std::string> &diagram)
                 continue;
             set_surrounding_values(
                 counts, row, col, [](auto &val)
-                { ++val; });
+                { ++val; }
+            );
         }
     }
     for (std::size_t row{0}; row < counts.rows(); ++row)
@@ -47,7 +48,8 @@ auto part1(const std::vector<std::string> &diagram)
     const auto counts = count_surrounding_rolls(diagram);
     return counts.count_if(
         [](auto count)
-        { return count >= 0 && count < 4; });
+        { return count >= 0 && count < 4; }
+    );
 }
 
 auto part2(const std::vector<std::string> &diagram)
@@ -63,8 +65,10 @@ auto part2(const std::vector<std::string> &diagram)
             {
                 if (counts[row, col] < 0 || counts[row, col] >= 4)
                     continue;
-                set_surrounding_values(counts, row, col, [](auto &val)
-                                       { --val; });
+                set_surrounding_values(
+                    counts, row, col, [](auto &val)
+                    { --val; }
+                );
                 counts[row, col] = -1;
                 ++found;
             }
